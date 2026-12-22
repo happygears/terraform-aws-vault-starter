@@ -5,7 +5,10 @@ resource "aws_security_group" "vault_lb" {
   vpc_id      = var.vpc_id
 
   tags = merge(
-    { Name = "${var.resource_name_prefix}-vault-lb-sg" },
+    {
+      Name     = "${var.resource_name_prefix}-vault-lb-sg",
+      ispublic = "yes"
+    },
     var.common_tags,
   )
 }
